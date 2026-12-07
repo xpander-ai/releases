@@ -35,11 +35,11 @@ def test_escapes_mentions_and_links_and_flattens_lines():
     assert "a &amp; b" in text
 
 
-def test_main_posts_to_dev_and_fails_loudly(monkeypatch, capsys):
+def test_main_posts_to_releases_never_dev_and_fails_loudly(monkeypatch, capsys):
     sent = []
     monkeypatch.setattr(nd, "slack", lambda method, payload: sent.append((method, payload)) or {"ok": True, "ts": "1.2"})
     monkeypatch.setenv("PAYLOAD", json.dumps(GOOD))
-    assert nd.main() == 0 and sent[0][0] == "chat.postMessage" and sent[0][1]["channel"] == "C0617LQBDMF"
+    assert nd.main() == 0 and sent[0][0] == "chat.postMessage" and sent[0][1]["channel"] == "C0CQ1D5SKC2" != "C0617LQBDMF"
     monkeypatch.setattr(nd, "slack", lambda method, payload: None)
     assert nd.main() == 1 and "did not take" in capsys.readouterr().out
     monkeypatch.setenv("PAYLOAD", json.dumps({**GOOD, "title": "x"}))

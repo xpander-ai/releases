@@ -1,8 +1,9 @@
-name: Release PR notice (#dev)
+name: Release PR notice (#releases)
 
 # xpander-ai/xpander's release-pr.yml dispatches release-pr-ready when it opens a develop -> main release PR (every 12
-# hours or the button). David, 23 Nov 2026: "a notification for approval in #dev ... what is ready, what goes up and what
-# was tested". The Release Manager bot (RELEASES_BOT_TOKEN, a member of #dev) posts it; notify_dev.py checks the payload.
+# hours or the button). David, 23 Nov 2026: "a notification for approval ... what is ready, what goes up and what was
+# tested"; 6 Dec 2026: in its own channel #releases, not #dev. The Release Manager bot (RELEASES_BOT_TOKEN, a member of
+# #releases) posts it; notify_dev.py checks the payload.
 on:
   repository_dispatch:
     types: [release-pr-ready]
@@ -23,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Post the notice to #dev
+      - name: Post the notice to #releases
         env:
           SLACK_BOT_TOKEN: ${{ secrets.RELEASES_BOT_TOKEN }}
           PAYLOAD: ${{ toJSON(github.event.client_payload) }}
