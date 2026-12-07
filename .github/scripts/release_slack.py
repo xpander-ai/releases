@@ -1,5 +1,5 @@
 # Vendored from xpander-mono platform/onprem-bundle/release_slack.py - keep identical.
-"""Post and update the #xpander-releases Slack card for an on-prem release candidate."""
+"""Post and update the #releases Slack card for an on-prem release candidate."""
 
 import argparse
 import json
@@ -7,7 +7,7 @@ import os
 import sys
 import urllib.request
 
-CHANNEL = "C0C6MMPCF89"
+CHANNEL = "C0CQ1D5SKC2"  # #releases (David, 6 Dec 2026; was #xpander-releases C0C6MMPCF89)
 STAGES = ("candidate", "staging", "production", "approved", "released")
 LABELS = {"candidate": "Candidate", "staging": "Staging", "production": "Production", "approved": "Approved", "released": "Released"}
 MARKS = {"pending": "◻️", "running": "⏳", "done": "✅", "failed": "❌", "skipped": "⏭️"}

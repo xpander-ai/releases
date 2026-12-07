@@ -28,10 +28,10 @@ A draft appears automatically after each approved image set; edit it and click *
    - **Hybrid only**: write `Hybrid only` anywhere in the notes; no image set is attached.
 3. Save the draft and check the preview. Only the xpander team sees drafts.
 4. Click **Publish**. The **On publish** workflow then:
-   - checks the image set passed staging and production. If not, it turns the release back into a draft and says why in #xpander-releases.
+   - checks the image set passed staging and production. If not, it turns the release back into a draft and says why in #releases.
    - attaches `release-manifest.json` to the release.
    - moves **Current image set** to it. It never moves it to an older set on its own.
-   - removes the bot's markers and PR list, keeps the release marked Latest, and posts the announcement in #xpander-releases.
+   - removes the bot's markers and PR list, keeps the release marked Latest, and posts the announcement in #releases.
 
 **Fix a typo:** edit the published release on GitHub. Nothing runs again.
 
